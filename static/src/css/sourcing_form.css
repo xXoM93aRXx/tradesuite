@@ -1,0 +1,501 @@
+/* Sourcing Form Styles - Clean Minimalistic Design */
+.tradesuite-sourcing-form {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e1e8ed;
+}
+
+.tradesuite-form-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e1e8ed;
+    position: relative;
+}
+
+.tradesuite-form-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: #87ceeb;
+}
+
+.tradesuite-form-header h1 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-weight: 400;
+    font-size: 2.5rem;
+}
+
+.tradesuite-form-section {
+    margin-bottom: 30px;
+    padding: 25px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e1e8ed;
+    border-left: 3px solid #87ceeb;
+    transition: all 0.2s ease;
+}
+
+.tradesuite-form-section:hover {
+    border-left-color: #5f9ea0;
+    box-shadow: 0 2px 8px rgba(135, 206, 235, 0.1);
+}
+
+.tradesuite-form-section h4 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 500;
+    font-size: 1.2rem;
+    position: relative;
+}
+
+.tradesuite-form-group {
+    margin-bottom: 20px;
+}
+
+.tradesuite-form-group label {
+    font-weight: 500;
+    color: #34495e;
+    margin-bottom: 8px;
+    display: block;
+    font-size: 0.95rem;
+}
+
+.tradesuite-form-control {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 12px 16px;
+    background: #ffffff;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.tradesuite-form-control:focus {
+    outline: none;
+    border-color: #87ceeb;
+    box-shadow: 0 0 0 2px rgba(135, 206, 235, 0.1);
+    background: #ffffff;
+}
+
+/* Table Styles */
+.tradesuite-table {
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e1e8ed;
+}
+
+.tradesuite-table thead th {
+    background: #f8f9fa;
+    color: #2c3e50;
+    border: none;
+    padding: 16px 12px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e1e8ed;
+}
+
+.tradesuite-table tbody td {
+    padding: 16px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f3f4;
+    background: #ffffff;
+}
+
+.tradesuite-table tbody tr:hover td {
+    background: #f8f9fa;
+}
+
+/* Image Upload Container */
+.tradesuite-image-upload-container {
+    width: 120px;
+    height: 120px;
+    border: 2px dashed #87ceeb;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+}
+
+.tradesuite-image-upload-container:hover {
+    border-color: #5f9ea0;
+    background: #e8f4fd;
+}
+
+.tradesuite-image-upload-container.has-images {
+    border-style: solid;
+    border-color: #98d8c8;
+    background: #f0f9f6;
+}
+
+.tradesuite-image-upload-icon {
+    font-size: 28px;
+    color: #87ceeb;
+    margin-bottom: 8px;
+}
+
+.tradesuite-image-upload-text {
+    font-size: 12px;
+    color: #34495e;
+    text-align: center;
+    font-weight: 500;
+}
+
+.tradesuite-image-upload-hint {
+    font-size: 10px;
+    color: #6c757d;
+    text-align: center;
+    margin-top: 4px;
+}
+
+/* Image Grid Layout */
+.tradesuite-uploaded-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    width: 120px;
+    height: 120px;
+    overflow: hidden;
+    border-radius: 6px;
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e1e8ed;
+}
+
+.tradesuite-uploaded-images.has-many {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.tradesuite-image-item {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #f1f3f4;
+}
+
+.tradesuite-image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.tradesuite-image-item .remove-image {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(231, 76, 60, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.tradesuite-image-item .remove-image:hover {
+    background: #e74c3c;
+    transform: scale(1.1);
+}
+
+.tradesuite-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 10px;
+    padding: 4px 6px;
+    text-align: center;
+}
+
+/* Button Styles */
+.tradesuite-btn {
+    border-radius: 6px;
+    font-weight: 500;
+    padding: 12px 20px;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.tradesuite-btn-primary {
+    background: #87ceeb;
+    border-color: #87ceeb;
+    color: white;
+}
+
+.tradesuite-btn-primary:hover {
+    background: #5f9ea0;
+    border-color: #5f9ea0;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(135, 206, 235, 0.3);
+}
+
+.tradesuite-btn-success {
+    background: #98d8c8;
+    border-color: #98d8c8;
+    color: white;
+}
+
+.tradesuite-btn-success:hover {
+    background: #7fb3a3;
+    border-color: #7fb3a3;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(152, 216, 200, 0.3);
+}
+
+.tradesuite-btn-danger {
+    background: #f39c12;
+    border-color: #f39c12;
+    color: white;
+}
+
+.tradesuite-btn-danger:hover {
+    background: #e67e22;
+    border-color: #e67e22;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(243, 156, 18, 0.3);
+}
+
+.tradesuite-btn-submit {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 30px;
+    background: #87ceeb;
+    border: none;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tradesuite-btn-submit:hover {
+    background: #5f9ea0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(135, 206, 235, 0.4);
+}
+
+/* Loading State */
+.tradesuite-loading {
+    opacity: 0.7;
+    pointer-events: none;
+    position: relative;
+}
+
+.tradesuite-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 3px solid #f8f9fa;
+    border-top: 3px solid #87ceeb;
+    border-radius: 50%;
+    animation: tradesuite-spin 1s linear infinite;
+}
+
+@keyframes tradesuite-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .tradesuite-sourcing-form {
+        padding: 20px;
+        margin: 10px;
+        border-radius: 6px;
+    }
+    
+    .tradesuite-form-section {
+        padding: 20px;
+        border-radius: 6px;
+    }
+    
+    .tradesuite-table-responsive {
+        font-size: 14px;
+    }
+    
+    .tradesuite-image-upload-container {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .tradesuite-uploaded-images {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .tradesuite-image-upload-text {
+        font-size: 11px;
+    }
+    
+    .tradesuite-image-upload-hint {
+        font-size: 9px;
+    }
+    
+    .tradesuite-form-header h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Success and Error Pages */
+.tradesuite-success-container, .tradesuite-error-container {
+    text-align: center;
+    padding: 60px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e1e8ed;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tradesuite-success-icon, .tradesuite-error-icon {
+    font-size: 5rem;
+    margin-bottom: 30px;
+}
+
+.tradesuite-success-icon {
+    color: #98d8c8;
+}
+
+.tradesuite-error-icon {
+    color: #f39c12;
+}
+
+.tradesuite-reference-box {
+    background: #f8f9fa;
+    border: 1px solid #e1e8ed;
+    border-radius: 6px;
+    padding: 25px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.tradesuite-reference-box strong {
+    color: #2c3e50;
+}
+
+/* Form Validation */
+.tradesuite-form-control.is-invalid {
+    border-color: #f39c12;
+    box-shadow: 0 0 0 2px rgba(243, 156, 18, 0.1);
+}
+
+.tradesuite-invalid-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    font-size: 85%;
+    color: #f39c12;
+    font-weight: 500;
+}
+
+/* Animation for new rows */
+.tradesuite-product-row {
+    animation: tradesuite-slideIn 0.3s ease-out;
+}
+
+@keyframes tradesuite-slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom scrollbar for image containers */
+.tradesuite-uploaded-images::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tradesuite-uploaded-images::-webkit-scrollbar-track {
+    background: #f8f9fa;
+    border-radius: 3px;
+}
+
+.tradesuite-uploaded-images::-webkit-scrollbar-thumb {
+    background: #87ceeb;
+    border-radius: 3px;
+}
+
+.tradesuite-uploaded-images::-webkit-scrollbar-thumb:hover {
+    background: #5f9ea0;
+}
+
+/* Global background for the page - scoped to tradesuite pages */
+.tradesuite-page {
+    background: #f8f9fa;
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+/* Card styling for success/error pages */
+.tradesuite-card {
+    background: #ffffff;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tradesuite-card-body {
+    padding: 40px;
+}
+
+/* Alert styling */
+.tradesuite-alert {
+    background: #ffffff;
+    border: 1px solid #e1e8ed;
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.tradesuite-alert-info {
+    background: #f8f9fa;
+    border-color: #87ceeb;
+    color: #2c3e50;
+}
+
+.tradesuite-alert-danger {
+    background: #fef9f0;
+    border-color: #f39c12;
+    color: #2c3e50;
+} 

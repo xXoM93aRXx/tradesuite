@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sourcing Form Template -->
+    <template id="sourcing_form_template" name="Sourcing Form">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <t t-call-assets="web.assets_common"/>
+                <t t-call-assets="web.assets_backend"/>
+                <link rel="stylesheet" type="text/css" href="/tradesuite/static/src/css/sourcing_form.css"/>
+            </t>
+            <div class="container-fluid tradesuite-page">
+                <div class="tradesuite-sourcing-form">
+                    <div class="tradesuite-form-header">
+                        <h1>Product Sourcing Request</h1>
+                        <p class="text-muted">Tell us about the products you need and we'll create a quotation for you</p>
+                    </div>
+                    
+                    <form action="/tradesuite/submit-sourcing" method="POST" class="form">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        
+                        <!-- Contact Information -->
+                        <div class="tradesuite-form-section">
+                            <h4>Contact Information</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="tradesuite-form-group">
+                                        <label for="contact_name">Contact Person Name *</label>
+                                        <input type="text" class="tradesuite-form-control" id="contact_name" name="contact_name" required="required"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="tradesuite-form-group">
+                                        <label for="contact_email">Contact Email *</label>
+                                        <input type="email" class="tradesuite-form-control" id="contact_email" name="contact_email" required="required"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="tradesuite-form-group">
+                                        <label for="contact_phone">Contact Phone</label>
+                                        <input type="tel" class="tradesuite-form-control" id="contact_phone" name="contact_phone"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Company Information -->
+                        <div class="tradesuite-form-section">
+                            <h4>Company Information</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="tradesuite-form-group">
+                                        <label for="partner_name">Company Name *</label>
+                                        <input type="text" class="tradesuite-form-control" id="partner_name" name="partner_name" required="required"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="tradesuite-form-group">
+                                        <label for="partner_phone">Company Phone</label>
+                                        <input type="tel" class="tradesuite-form-control" id="partner_phone" name="partner_phone"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Table -->
+                        <div class="tradesuite-form-section">
+                            <h4>Product Requirements</h4>
+                            <div class="tradesuite-table-responsive">
+                                <table class="tradesuite-table table-bordered" id="product-table">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Product Name *</th>
+                                            <th>Specifications *</th>
+                                            <th>Quantity *</th>
+                                            <th>Unit</th>
+                                            <th>Target Price</th>
+                                            <th>Product Images</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="product-tbody">
+                                        <!-- Product rows will be added here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button type="button" class="tradesuite-btn tradesuite-btn-success" id="add-product-row">
+                                <i class="fa fa-plus"></i> Add Product Row
+                            </button>
+                        </div>
+
+                        <!-- Pricing &amp; Delivery -->
+                        <div class="tradesuite-form-section">
+                            <h4>Pricing &amp; Delivery</h4>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="tradesuite-form-group">
+                                        <label for="currency_id">Currency</label>
+                                        <select class="tradesuite-form-control" id="currency_id" name="currency_id">
+                                            <t t-foreach="currencies" t-as="currency">
+                                                <option t-att-value="currency.id" t-att-selected="currency.id == 1">
+                                                    <t t-esc="currency.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="tradesuite-form-group">
+                                        <label for="delivery_date">Required Delivery Date</label>
+                                        <input type="date" class="tradesuite-form-control" id="delivery_date" name="delivery_date"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="tradesuite-form-group">
+                                        <label for="notes">Additional Notes</label>
+                                        <textarea class="tradesuite-form-control" id="notes" name="notes" rows="3" 
+                                                  placeholder="Any additional requirements, special instructions, or comments..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="tradesuite-btn tradesuite-btn-primary tradesuite-btn-submit">
+                            Submit Request &amp; Create Quotation
+                        </button>
+                    </form>
+
+                    <!-- Hidden template for product rows -->
+                    <template id="product-row-template" style="display: none;">
+                        <tr class="tradesuite-product-row">
+                            <td>
+                                <input type="text" class="tradesuite-form-control product-name" name="product_names" required="required" placeholder="Product name"/>
+                            </td>
+                            <td>
+                                <textarea class="tradesuite-form-control product-specs" name="product_specifications" rows="3" required="required" placeholder="Detailed specifications..."></textarea>
+                            </td>
+                            <td>
+                                <input type="number" class="tradesuite-form-control product-qty" name="quantities" value="1" min="1" required="required"/>
+                            </td>
+                            <td>
+                                <select class="tradesuite-form-control product-uom" name="uom_ids" required="required">
+                                    <t t-foreach="uoms" t-as="uom">
+                                        <option t-att-value="uom.id" t-att-selected="uom.id == 1">
+                                            <t t-esc="uom.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="number" class="tradesuite-form-control product-price" name="target_prices" step="0.01" min="0" placeholder="0.00"/>
+                            </td>
+                            <td>
+                                <div class="tradesuite-image-upload-container">
+                                    <div class="tradesuite-image-upload-icon">
+                                        <i class="fa fa-camera"></i>
+                                    </div>
+                                    <div class="tradesuite-image-upload-text">Click to upload images</div>
+                                    <div class="tradesuite-image-upload-hint">Supports JPG, PNG, GIF, WebP</div>
+                                </div>
+                            </td>
+                            <td>
+                                <button type="button" class="tradesuite-btn tradesuite-btn-danger btn-sm remove-row">
+                                    <i class="fa fa-trash"></i> Remove
+                                </button>
+                            </td>
+                        </tr>
+                    </template>
+                </div>
+            </div>
+            <script type="text/javascript" src="/tradesuite/static/src/js/sourcing_form.js"></script>
+        </t>
+    </template>
+
+    <!-- Success Template -->
+    <template id="sourcing_success_template" name="Sourcing Success">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <t t-call-assets="web.assets_common"/>
+                <t t-call-assets="web.assets_backend"/>
+                <link rel="stylesheet" type="text/css" href="/tradesuite/static/src/css/sourcing_form.css"/>
+            </t>
+            <div class="container mt-5 tradesuite-page">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="tradesuite-card">
+                            <div class="tradesuite-card-body text-center">
+                                <i class="fa fa-check-circle tradesuite-success-icon" style="font-size: 4rem;"></i>
+                                <h2 class="mt-3">Sourcing Request Submitted Successfully!</h2>
+                                <p class="lead">Your request has been received and a quotation is being prepared.</p>
+                                
+                                <div class="tradesuite-alert tradesuite-alert-info">
+                                    <strong>Request Reference:</strong> <span t-field="sourcing_request.name"/>
+                                    <br/>
+                                    <strong>Number of Products:</strong> <span t-esc="len(sourcing_request.sourcing_line_ids)"/>
+                                </div>
+                                
+                                <p>We will review your requirements and get back to you shortly with a detailed quotation.</p>
+                                
+                                <a href="/tradesuite/sourcing-form" class="tradesuite-btn tradesuite-btn-primary">
+                                    <i class="fa fa-plus"></i> Submit Another Request
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Error Template -->
+    <template id="sourcing_error_template" name="Sourcing Error">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <t t-call-assets="web.assets_common"/>
+                <t t-call-assets="web.assets_backend"/>
+                <link rel="stylesheet" type="text/css" href="/tradesuite/static/src/css/sourcing_form.css"/>
+            </t>
+            <div class="container mt-5 tradesuite-page">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="tradesuite-card">
+                            <div class="tradesuite-card-body text-center">
+                                <i class="fa fa-exclamation-triangle tradesuite-error-icon" style="font-size: 4rem;"></i>
+                                <h2 class="mt-3">Submission Error</h2>
+                                <p class="lead">We encountered an error while processing your request.</p>
+                                
+                                <div class="tradesuite-alert tradesuite-alert-danger">
+                                    <strong>Error:</strong> <span t-esc="error_message"/>
+                                </div>
+                                
+                                <p>Please try again or contact support if the problem persists.</p>
+                                
+                                <a href="/tradesuite/sourcing-form" class="tradesuite-btn tradesuite-btn-primary">
+                                    <i class="fa fa-arrow-left"></i> Back to Form
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo> 

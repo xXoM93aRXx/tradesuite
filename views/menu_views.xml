@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main TradeSuite Menu -->
+    <menuitem id="menu_tradesuite_root"
+              name="TradeSuite"
+              web_icon="tradesuite,static/description/icon.png"
+              sequence="10"/>
+
+    <!-- Sourcing Menu -->
+    <menuitem id="menu_tradesuite_sourcing"
+              name="Sourcing"
+              parent="menu_tradesuite_root"
+              sequence="10"/>
+
+    <!-- Sourcing Requests Menu -->
+    <menuitem id="menu_sourcing_request"
+              name="Sourcing Requests"
+              parent="menu_tradesuite_sourcing"
+              action="action_sourcing_request"
+              sequence="10"/>
+
+    <!-- Sourcing Lines Menu -->
+    <menuitem id="menu_sourcing_line"
+              name="Sourcing Lines"
+              parent="menu_tradesuite_sourcing"
+              action="action_sourcing_line"
+              sequence="20"/>
+</odoo> 

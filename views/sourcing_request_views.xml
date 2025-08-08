@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sourcing Request Form View -->
+    <record id="view_sourcing_request_form" model="ir.ui.view">
+        <field name="name">tradesuite.sourcing.request.form</field>
+        <field name="model">tradesuite.sourcing.request</field>
+        <field name="arch" type="xml">
+            <form string="Sourcing Request">
+                <header>
+                    <button name="action_submit" string="Submit &amp; Create Quotation" 
+                            type="object" class="oe_highlight" 
+                            invisible="state != 'draft'"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft" 
+                            type="object" 
+                            invisible="state not in ('submitted', 'quoted')"/>
+                    <button name="action_cancel" string="Cancel" 
+                            type="object" 
+                            invisible="state == 'cancelled'"/>
+                    <button name="action_view_quotation" string="View Quotation" 
+                            type="object" 
+                            invisible="not sale_order_id"/>
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="draft,submitted,quoted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Contact Information">
+                            <field name="contact_name"/>
+                            <field name="contact_email"/>
+                            <field name="contact_phone"/>
+                        </group>
+                        <group string="Company Information">
+                            <field name="partner_id"/>
+                            <field name="currency_id"/>
+                            <field name="delivery_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="create_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sourcing Lines">
+                            <field name="sourcing_line_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_name"/>
+                                    <field name="product_specifications"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_of_measure"/>
+                                    <field name="target_price"/>
+                                    <field name="has_images" invisible="1"/>
+                                    <field name="sale_order_line_id" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Additional Notes">
+                            <field name="notes" placeholder="Any additional requirements, special instructions, or comments..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Sourcing Line Form View -->
+    <record id="view_sourcing_line_form" model="ir.ui.view">
+        <field name="name">tradesuite.sourcing.line.form</field>
+        <field name="model">tradesuite.sourcing.line</field>
+        <field name="arch" type="xml">
+            <form string="Sourcing Line">
+                <header>
+                    <button name="action_view_sourcing_request" string="View Sourcing Request" 
+                            type="object" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="sourcing_request_id"/>
+                            <field name="product_name"/>
+                            <field name="quantity"/>
+                            <field name="unit_of_measure"/>
+                        </group>
+                        <group>
+                            <field name="target_price"/>
+                            <field name="currency_id"/>
+                            <field name="sequence"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="product_specifications" placeholder="Detailed product specifications..."/>
+                    </group>
+                    <notebook>
+                        <page string="Product Images">
+                            <field name="image_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="image" widget="image" class="oe_avatar"/>
+                                    <field name="name"/>
+                                    <field name="filename"/>
+                                    <field name="description"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group>
+                        <field name="sale_order_line_id" readonly="1"/>
+                        <field name="has_images" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Sourcing Line List View -->
+    <record id="view_sourcing_line_tree" model="ir.ui.view">
+        <field name="name">tradesuite.sourcing.line.tree</field>
+        <field name="model">tradesuite.sourcing.line</field>
+        <field name="arch" type="xml">
+            <list string="Sourcing Lines">
+                <field name="sequence" widget="handle"/>
+                <field name="product_name"/>
+                <field name="product_specifications"/>
+                <field name="quantity"/>
+                <field name="unit_of_measure"/>
+                <field name="target_price"/>
+                <field name="has_images" invisible="1"/>
+                <field name="sourcing_request_id"/>
+                <field name="sale_order_line_id" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Sourcing Request List View -->
+    <record id="view_sourcing_request_tree" model="ir.ui.view">
+        <field name="name">tradesuite.sourcing.request.tree</field>
+        <field name="model">tradesuite.sourcing.request</field>
+        <field name="arch" type="xml">
+            <list string="Sourcing Requests" decoration-info="state == 'draft'" decoration-success="state == 'quoted'" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="contact_name"/>
+                <field name="partner_id"/>
+                <field name="product_count"/>
+                <field name="has_images" column_invisible="1"/>
+                <field name="currency_id"/>
+                <field name="delivery_date"/>
+                <field name="state"/>
+                <field name="user_id"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Sourcing Request Search View -->
+    <record id="view_sourcing_request_search" model="ir.ui.view">
+        <field name="name">tradesuite.sourcing.request.search</field>
+        <field name="model">tradesuite.sourcing.request</field>
+        <field name="arch" type="xml">
+            <search string="Search Sourcing Requests">
+                <field name="name"/>
+                <field name="contact_name"/>
+                <field name="partner_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Submitted" name="submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter string="Quoted" name="quoted" domain="[('state', '=', 'quoted')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <filter string="With Images" name="with_images" domain="[('has_images', '=', True)]"/>
+                <filter string="Without Images" name="without_images" domain="[('has_images', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Partner" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Created By" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'create_date:month'}"/>
+                    <filter string="Has Images" name="group_has_images" context="{'group_by': 'has_images'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Sourcing Line Search View -->
+    <record id="view_sourcing_line_search" model="ir.ui.view">
+        <field name="name">tradesuite.sourcing.line.search</field>
+        <field name="model">tradesuite.sourcing.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Sourcing Lines">
+                <field name="product_name"/>
+                <field name="sourcing_request_id"/>
+                <filter string="With Images" name="with_images" domain="[('has_images', '=', True)]"/>
+                <filter string="Without Images" name="without_images" domain="[('has_images', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Sourcing Request" name="group_sourcing_request" context="{'group_by': 'sourcing_request_id'}"/>
+                    <filter string="Unit of Measure" name="group_uom" context="{'group_by': 'unit_of_measure'}"/>
+                    <filter string="Has Images" name="group_has_images" context="{'group_by': 'has_images'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Sourcing Request Action -->
+    <record id="action_sourcing_request" model="ir.actions.act_window">
+        <field name="name">Sourcing Requests</field>
+        <field name="res_model">tradesuite.sourcing.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_draft': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first sourcing request!
+            </p>
+            <p>
+                Sourcing requests help you manage product requirements from clients.
+                Each request can contain multiple product lines with images.
+            </p>
+        </field>
+    </record>
+
+    <!-- Sourcing Line Action -->
+    <record id="action_sourcing_line" model="ir.actions.act_window">
+        <field name="name">Sourcing Lines</field>
+        <field name="res_model">tradesuite.sourcing.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No sourcing lines found!
+            </p>
+            <p>
+                Sourcing lines contain individual product requirements with specifications and images.
+            </p>
+        </field>
+    </record>
+</odoo> 

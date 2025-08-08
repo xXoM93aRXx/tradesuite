@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tradesuite_sourcing_request_user,tradesuite.sourcing.request.user,model_tradesuite_sourcing_request,base.group_user,1,1,1,1
+access_tradesuite_sourcing_line_user,tradesuite.sourcing.line.user,model_tradesuite_sourcing_line,base.group_user,1,1,1,1
+access_tradesuite_sourcing_line_image_user,tradesuite.sourcing.line.image.user,model_tradesuite_sourcing_line_image,base.group_user,1,1,1,1
